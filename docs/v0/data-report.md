@@ -1,5 +1,15 @@
 # V0 support conversations
 
+## V0 baseline
+
+| File | What it shows | Your number |
+| --- | --- | --- |
+| [docs/v0/conversations.jsonl](conversations.jsonl) | Conversations parsed from the raw exports | **300 conversations** across 150 Slack threads, 100 email chains and 50 calls |
+| [docs/v0/data-report.md](#rungs-by-problem) | Rung split in order of `kb` / `account` / `bug` / `ops` | **419 problems** — 208 / 67 / 35 / 109 (49.6% / 16.0% / 8.4% / 26.0%)<br>**300 conversations** — 118 / 60 / 30 / 92 (39.3% / 20.0% / 10.0% / 30.7%) |
+| [Step 11 score](../../build-log.md) | Agreement with the answer key using one rung per conversation | **93.3%** (280 of 300 conversations) |
+| [heldout-ids.txt](heldout-ids.txt) and [ingest-set.jsonl](ingest-set.jsonl) | Conversations reserved for testing and those eligible for ingestion | **50 held out + 250 eligible** |
+| [kb/facts.md](../../kb/facts.md) | Facts reviewed by the project owner | **81 confirmed** and 9 unconfirmed |
+
 Across **300 conversations**, customers raised **419 individual problems**. Of these, **208 (49.6%)** were knowledge questions. **54** of those questions appeared alongside a problem that needed investigation, a code fix or staff action.
 
 For example, in C-0137 support checked logs to explain why a campaign had sent nothing. The same customer also asked how to export results to Excel. Standard CSV instructions answered that question.

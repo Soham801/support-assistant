@@ -14,3 +14,5 @@ Still unsure:  anything I want to come back to
 
 **Outcome:** More than 50% of Meera's questions receive an accurate reply in under 30 minutes, and the assistant never provides false information that costs a customer money.
 **First rung:** KB. I would switch to Bug if bug-related conversations represented 90% of the company's revenue, even if they accounted for only 10% of conversations.
+
+**V0 · facts.** Resolved 19 contradictions. Left 9 rows unconfirmed. Owner: SohamDeshmukh.
