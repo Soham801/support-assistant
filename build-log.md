@@ -16,3 +16,11 @@ Still unsure:  anything I want to come back to
 **First rung:** KB. I would switch to Bug if bug-related conversations represented 90% of the company's revenue, even if they accounted for only 10% of conversations.
 
 **V0 · facts.** Resolved 19 contradictions. Left 9 rows unconfirmed. Owner: SohamDeshmukh.
+
+**Step 22 · V1 · knowledge store**
+
+**Decision:** I chose Tiger Data (managed PostgreSQL) as V1's single persistent store for each knowledge card, its source, date and embedding, plus versioned JSONL snapshots.
+
+**Why:** We already use Tiger Data. It supports meaning search with `pgvector` and BM25 keyword search with `pg_textsearch` in one database. My coding agent can work through Tiger CLI or MCP.
+
+**I rejected:** Moving to Supabase or Neon because we can keep both kinds of search in our existing PostgreSQL setup and avoid a migration.

@@ -217,6 +217,46 @@ The ladder calls for a live URL behind a passcode, a results table and a handoff
 
 ## Open questions
 
+### Technical and Architecture Questions — Step 21
+
+#### 1. Ingestion pipeline
+
+How should we ingest the approximately 250 past customer conversations from `docs/v0/ingest-set.jsonl`? What should happen from the moment a conversation enters the pipeline until it becomes searchable? How should we handle new conversations, failed records, duplicate imports, and reprocessing?
+
+#### 2. Data cleaning and preparation
+
+What should the cleaning pipeline do before conversations become searchable knowledge? How should we handle irrelevant messages, duplicates, missing context, multiple issues in one conversation, unresolved cases, outdated information, and personal data?
+
+#### 3. Knowledge card structure and format
+
+What should one searchable knowledge card contain, and how should it be structured? How should we represent the original customer query, individual problems, resolutions, rung, source, citations, verification status, and timestamps? Should the original conversation be stored separately from the processed cards? Should we use JSON, JSONL, or database records?
+
+#### 4. Knowledge storage and retrieval architecture
+
+Where should we store the processed knowledge, and how should we retrieve it? Can we use our existing Tiger Data/PostgreSQL setup without migrating to another database? What extensions, indexing, metadata filtering, and retrieval architecture would we need?
+
+#### 5. Embeddings and search implementation
+
+Which embedding models are suitable for our customer support conversations? Compare their retrieval quality, dimensions, pricing, latency, and privacy implications. How should embeddings work alongside BM25 keyword search and semantic search? What would a hybrid search implementation look like?
+
+#### 6. Customer privacy and data protection
+
+How should we identify, mask, or remove personally identifiable information such as names, email addresses, phone numbers, and account details? What information should be retained, for how long, and when should it be deleted? What technical and operational safeguards should we consider for EU customers, including GDPR requirements?
+
+#### 7. Guardrails and answer validation
+
+What checks should happen between retrieval and showing a draft to Meera? How can we validate citations, detect conflicting sources, enforce confirmed facts for pricing and policies, identify unsupported answers, handle low confidence, and prevent hallucinations? When should the assistant abstain and request human review?
+
+#### 8. Meera's user interface
+
+What is the simplest practical way to build Meera's V1 interface while keeping our existing Python FastAPI backend? How should the screen present the customer message, identified problems, retrieved sources, citations, confidence, draft response, validation failures, and escalation options? How can Meera edit and approve the draft before sending it?
+
+#### 9. Tracing, monitoring, hosting, and deployment
+
+How should we trace and monitor each assistant request, including classification, retrieved source IDs, model output, validation results, latency, token usage, cost, and errors, without exposing unnecessary customer information? Where should we host the FastAPI application and supporting services? Compare free-tier options, deployment complexity, reliability, and expected costs as usage grows?
+
+### Earlier interview questions
+
 All 11 questions are answered and all 8 conflicts are resolved. Each link below goes to the answer in the [follow-up interview](../../transcripts/v1.md#v1-follow-up-interview).
 
 | Question | Decision |
